@@ -1,6 +1,8 @@
 import express, { Application } from "express";
 import cors from "cors";
 import { config } from "dotenv";
+import { errorHandler } from "./middlewares/errorHandler.middleware";
+import { healthRouter } from "./middlewares/health.middleware";
 
 
 
@@ -30,8 +32,12 @@ app.use(
 );
 
 
+app.use("/", healthRouter);
 
 
+
+
+app.use(errorHandler);
 
 
 export default app;
